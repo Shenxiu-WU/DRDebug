@@ -119,16 +119,18 @@ The earlier [saved-replay and guided-repair records](examples/cumsum/validation.
 
 Website guide: [Paper & research](https://shenxiu-wu.github.io/DRDebug/#research) · [Repair loop](https://shenxiu-wu.github.io/DRDebug/#method) · [Controlled experiments](https://shenxiu-wu.github.io/DRDebug/#paper-experiments).
 
-A controlled study on **27 frozen near-miss operators** from [NPUKernelBench](https://github.com/weich97/NPUKernelBench/tree/master), using `Qwen3.8-max-preview`:
+The study compares two approaches on **27 frozen near-miss operators** from [NPUKernelBench](https://github.com/weich97/NPUKernelBench/tree/master). Both use `Qwen3.8-max-preview`.
 
-| Measure | Regenerate · three fresh trials | DRDebug (our method) · one continuous task |
+CANNBot is Huawei’s official agent suite for CANN development on Ascend. In Regenerate mode, CANNBot makes three independent attempts per operator, each starting from the same specification. An operator counts as successful if any attempt passes. DRDebug starts from CANNBot’s original implementation, which ran but failed numerical validation. It carries out one repair task per operator, which can include several rounds of edits.
+
+| Measure | CANNBot Regenerate · three independent trials | DRDebug (our method) · one continuous repair task |
 | --- | ---: | ---: |
 | Successful operators | 11 / 27 · 40.7% | **18 / 27 · 66.7%** |
 | Total tokens per successful operator | 397.50M | **28.44M** |
 
-**92.8% fewer tokens per successful operator.** Token totals include unsuccessful runs and cache creation/read tokens, divided by the number of successful operators. M means million tokens; one debugging task may contain several repair rounds.
+**DRDebug used 92.8% fewer tokens per successful operator than CANNBot’s three regeneration trials.** The calculation sums all tokens, including unsuccessful runs, cache creation and cache reads, then divides by the number of successful operators. M means million tokens.
 
-Sources: [Debug outcomes](papers/2026-dont-regenerate-debug/artifact/results/rq1_rq2_debug_agent_qwen_27.csv) · [Regenerate outcomes](papers/2026-dont-regenerate-debug/artifact/results/rq1_rq2_regenerate_qwen_81.csv) · [Token accounting](papers/2026-dont-regenerate-debug/artifact/results/token_accounting_summary.json).
+[DRDebug repair outcomes](papers/2026-dont-regenerate-debug/artifact/results/rq1_rq2_debug_agent_qwen_27.csv) · [CANNBot regeneration outcomes](papers/2026-dont-regenerate-debug/artifact/results/rq1_rq2_regenerate_qwen_81.csv) · [Token accounting](papers/2026-dont-regenerate-debug/artifact/results/token_accounting_summary.json)
 
 ## CANNBench results
 

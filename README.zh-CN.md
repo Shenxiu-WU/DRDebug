@@ -119,16 +119,18 @@ kimi --skills-dir "$HOME/.config/agents/skills"
 
 网页导览：[论文与研究](https://shenxiu-wu.github.io/DRDebug/#research) · [修复闭环](https://shenxiu-wu.github.io/DRDebug/#method) · [受控实验](https://shenxiu-wu.github.io/DRDebug/#paper-experiments)。
 
-研究采用来自 [NPUKernelBench](https://github.com/weich97/NPUKernelBench/tree/master) 的 **27 个固定近成功算子**，使用 `Qwen3.8-max-preview` 进行受控比较：
+论文在 [NPUKernelBench](https://github.com/weich97/NPUKernelBench/tree/master) 的 **27 个固定近成功算子**上比较两种做法，两组均使用 `Qwen3.8-max-preview`。
 
-| 指标 | 重新生成 · 三次独立尝试 | DRDebug（本文方法）· 单个连续任务 |
+CANNBot 是华为面向昇腾 CANN 开发的官方智能体套件。在重新生成（Regenerate）模式下，CANNBot 对每个算子从同一任务规格出发，独立生成三次，任一次通过就计为成功。DRDebug 从 CANNBot 最初生成、可以运行但未通过数值验证的实现出发，对每个算子执行一个可包含多轮修改的修复任务。
+
+| 指标 | CANNBot 重新生成 · 三次独立尝试 | DRDebug（本文方法）· 单个连续修复任务 |
 | --- | ---: | ---: |
 | 成功算子 | 11 / 27 · 40.7% | **18 / 27 · 66.7%** |
 | 每成功产出一个算子的总 token | 397.50M | **28.44M** |
 
-**每成功产出一个算子的 token 开销减少 92.8%。** 统计先汇总所有运行消耗的 token，再除以成功算子数，包含失败运行、缓存创建与缓存读取。M 表示百万 token；一个调试任务可包含多轮修复。
+**与 CANNBot 重新生成三次相比，DRDebug 每成功产出一个算子的 token 开销减少了 92.8%。** 统计先汇总全部 token（含失败运行、缓存创建与缓存读取），再除以成功算子数。M 表示百万 token。
 
-数据来源：[调试结果](papers/2026-dont-regenerate-debug/artifact/results/rq1_rq2_debug_agent_qwen_27.csv) · [重新生成结果](papers/2026-dont-regenerate-debug/artifact/results/rq1_rq2_regenerate_qwen_81.csv) · [Token 汇总](papers/2026-dont-regenerate-debug/artifact/results/token_accounting_summary.json)。
+[DRDebug 修复结果](papers/2026-dont-regenerate-debug/artifact/results/rq1_rq2_debug_agent_qwen_27.csv) · [CANNBot 重新生成结果](papers/2026-dont-regenerate-debug/artifact/results/rq1_rq2_regenerate_qwen_81.csv) · [Token 汇总](papers/2026-dont-regenerate-debug/artifact/results/token_accounting_summary.json)
 
 ## CANNBench 成果
 

@@ -66,7 +66,7 @@ python3 -m http.server 8000 --directory website
 
 - 首屏以“算子精度修复智能体 / ASCEND NPU”概括定位；结果正文明确排名对象为测试用例通过数。
 - 8个 Level4 算子的功能依据 [Official-Tasks 公开任务定义](https://cannbench.com/api/benchmarks/official-tasks)，实现难点为对其公开计算图的工程概括。详情只显示通过计数、标准/隐藏明细及各任务的功能和难点，不推测隐藏输入。
-- 研究区采用当前公开论文 v2 题名、9位作者机构上标及共同第一/通讯作者标记。Token图的口径是总all tokens除以成功算子数：Regenerate为4,372,531,063/11=397.50M，Debug为511,901,478/18=28.44M，降幅92.8456%。包含失败运行和缓存token；M表示百万token。数值来自冻结artifact的token_accounting_summary.json。
+- 研究区采用当前公开论文 v2 题名、9位作者机构上标及共同第一/通讯作者标记。Token图的口径是总all tokens除以成功算子数：CANNBot 重新生成（三次独立尝试）为 4,372,531,063/11=397.50M，DRDebug 连续修复为 511,901,478/18=28.44M，降幅92.8456%。包含失败运行和缓存token；M表示百万token。数值来自冻结artifact的token_accounting_summary.json。
 - 论文任务和测例单独放在公开 checkout 的 [dataset/](../papers/2026-dont-regenerate-debug/dataset/)，不改写已经打标签的 artifact。此处提供 27 个参考实现、compact/full 公开输入规格及哈希溯源，区别于近成功候选和 NPU 运行环境；网页通过“论文任务与测例”链接到该目录。
 - 评测演进分别说明固定公开任务与社区标准/隐藏集的用途，不声称所有27个任务直接来自生产客户，也不把两个平台的数字合并比较。
 
